@@ -1,0 +1,93 @@
+Project project_name {
+  database_type: 'PostgreSQL'
+  Note: 'Silver layer schema, first version'
+}
+
+// MEDICAL units
+Enum event_type {
+  analysis
+  treatment
+}
+
+Enum house_names {
+  main_house
+  sub_house
+}
+
+Enum utility_type {
+  electricity
+  hot_water
+  cold_water
+  heating
+  major_repairs
+  gas
+}
+
+Table core.users {
+  user_id integer [primary key]
+  first_name varchar(32) [not null]
+  last_name varchar(32) [not null]
+  access_lvl integer [not null]
+}
+
+Table core.medical_results {
+  result_id integer [primary key]
+  event_id integer [not null]
+  indicator varchar(64) [not null]
+  value numeric [not null]
+  unit varchar(24)
+}
+
+Table core.clinics {
+  clinic_id integer [primary key]
+  name varchar(96) [not null]
+  address varchar(128) [not null]
+  phone varchar(32)
+}
+
+Table core.procedures {
+  procedure_id integer [primary key]
+  name varchar(128) [not null]
+  specialty varchar(64)
+}
+
+Table core.dim_date {
+  date_id integer [primary key]
+  date date [not null]
+  year integer [not null]
+  month integer [not null]
+  quarter smallint [not null]
+  dow varchar(10) [not null]
+}
+
+Table core.medical_events {
+  fact_event_id integer [primary key]
+  fact_user_id integer [not null]
+  fact_clinic_id integer [not null]
+  fact_procedure_id integer [not null]
+  fact_date_id integer [not null]
+  fact_type event_type [not null]
+  fact_cost integer [not null]
+}
+
+Ref: core.medical_events.fact_event_id > core.medical_results.event_id      // medical_events RESULTS connect
+
+Ref: core.medical_events.fact_user_id > core.users.user_id                  // medical_events USER connect
+
+Ref: core.medical_events.fact_clinic_id > core.clinics.clinic_id            // medical_events CLINIC connect
+
+Ref: core.medical_events.fact_procedure_id > core.procedures.procedure_id   // medical_events PROCEDURE connect
+
+Ref: core.medical_events.fact_date_id > core.dim_date.date_id               // medical_events DATE connect
+
+
+// UTILITY units
+Table core.utility_events {
+  event_id integer [primary key]  
+  date_id integer [not null]
+  cost integer [not null]
+  house_name house_names [not null]
+  type utility_type [not null]
+}
+
+Ref: core.utility_events.date_id > core.dim_date.date_id

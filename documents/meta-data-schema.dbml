@@ -1,0 +1,21 @@
+Enum document_sources {
+  mail
+  website
+  irl
+  other
+}
+
+Enum document_status {
+  pending
+  processed
+  failed
+}
+
+Table meta_data.documents {
+  id integer [primary key]
+  started_at timestamp [not null]
+  uploaded_at timestamp [not null]
+  s3_key string [not null]
+  source document_sources [not null]
+  status document_status [not null]
+}
