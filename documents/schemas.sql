@@ -34,14 +34,14 @@ CREATE TYPE "house_names" AS ENUM (
   'sub_house'
 );
 
-CREATE TABLE "core"."users" (
+CREATE TABLE IF NOT EXISTS "core"."users" (
   "user_id" integer PRIMARY KEY,
   "first_name" varchar(32) NOT NULL,
   "last_name" varchar(32) NOT NULL,
   "access_lvl" integer NOT NULL
 );
 
-CREATE TABLE "core"."medical_results" (
+CREATE TABLE IF NOT EXISTS "core"."medical_results" (
   "result_id" integer PRIMARY KEY,
   "event_id" integer NOT NULL,
   "indicator" varchar(64) NOT NULL,
@@ -49,20 +49,20 @@ CREATE TABLE "core"."medical_results" (
   "unit" varchar(24)
 );
 
-CREATE TABLE "core"."clinics" (
+CREATE TABLE IF NOT EXISTS "core"."clinics" (
   "clinic_id" integer PRIMARY KEY,
   "name" varchar(96) NOT NULL,
   "address" varchar(128) NOT NULL,
   "phone" varchar(32)
 );
 
-CREATE TABLE "core"."procedures" (
+CREATE TABLE IF NOT EXISTS "core"."procedures" (
   "procedure_id" integer PRIMARY KEY,
   "name" varchar(128) NOT NULL,
   "specialty" varchar(64)
 );
 
-CREATE TABLE "core"."dim_date" (
+CREATE TABLE IF NOT EXISTS "core"."dim_date" (
   "date_id" integer PRIMARY KEY,
   "date" date NOT NULL,
   "year" integer NOT NULL,
@@ -71,7 +71,7 @@ CREATE TABLE "core"."dim_date" (
   "dow" varchar(10) NOT NULL
 );
 
-CREATE TABLE "core"."medical_events" (
+CREATE TABLE IF NOT EXISTS "core"."medical_events" (
   "fact_event_id" integer PRIMARY KEY,
   "fact_user_id" integer NOT NULL,
   "fact_clinic_id" integer NOT NULL,
@@ -81,7 +81,7 @@ CREATE TABLE "core"."medical_events" (
   "fact_cost" integer NOT NULL
 );
 
-CREATE TABLE "core"."utility_events" (
+CREATE TABLE IF NOT EXISTS "core"."utility_events" (
   "event_id" integer PRIMARY KEY,
   "date_id" integer NOT NULL,
   "cost" integer NOT NULL,
@@ -89,7 +89,7 @@ CREATE TABLE "core"."utility_events" (
   "type" utility_type NOT NULL
 );
 
-CREATE TABLE "meta_data"."documents" (
+CREATE TABLE IF NOT EXISTS "meta_data"."documents" (
   "id" integer PRIMARY KEY,
   "started_at" timestamp NOT NULL,
   "uploaded_at" timestamp NOT NULL,
