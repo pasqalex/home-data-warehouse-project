@@ -1,3 +1,5 @@
+DROP SCHEMA "core", "meta_data" CASCADE;
+
 CREATE SCHEMA "core";
 
 CREATE SCHEMA "meta_data";
